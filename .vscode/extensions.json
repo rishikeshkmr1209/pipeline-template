@@ -1,0 +1,23 @@
+{
+  "recommendations": [
+    "GitHub.copilot",
+    "GitHub.copilot-chat"
+  ],
+
+  "copilot": {
+    "chat": {
+      "slashCommands": [
+        {
+          "name": "orchestrator-start",
+          "description": "Run the full Agentic PDLC pipeline for a JIRA ticket (e.g. /orchestrator-start TRX-7712)",
+          "file": ".github/agents/orchestrator-start.md"
+        },
+        {
+          "name": "orchestrator-feedback",
+          "description": "Review a completed pipeline run and surface improvements (e.g. /orchestrator-feedback TRX-7712)",
+          "file": ".github/agents/orchestrator-feedback.md"
+        }
+      ]
+    }
+  }
+}

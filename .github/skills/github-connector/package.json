@@ -1,0 +1,13 @@
+{
+  "name": "github-connector",
+  "version": "1.0.0",
+  "description": "GitHub and Git CLI tool for the Agentic PDLC pipeline",
+  "main": "index.js",
+  "scripts": {
+    "test": "node index.js --command=status"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.3",
+    "simple-git": "^3.17.0"
+  }
+}

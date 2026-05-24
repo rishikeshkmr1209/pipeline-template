@@ -1,0 +1,108 @@
+{
+  "version": "2.1",
+  "description": "Agentic PDLC pipeline configuration. Controls agent inclusion, model assignment, gate mode, and conditional logic.",
+
+  "defaults": {
+    "model": "claude-opus-4-6",
+    "gate_mode": "Auto",
+    "output_dir": ".github/agents/agents-workflow/outputs",
+    "input_dir": ".github/agents/agents-workflow/inputs"
+  },
+
+  "agents": {
+    "agent0_jira_analyzer": {
+      "included": true,
+      "model": "claude-opus-4-6",
+      "instruction_file": ".github/agents/agent0_jira_analyzer.md",
+      "output": "jira_analysis.md",
+      "skills": ["atlassian-connector"]
+    },
+    "agent1_problem_decomposer": {
+      "included": true,
+      "model": "claude-opus-4-6",
+      "instruction_file": ".github/agents/agent1_problem_decomposer.md",
+      "output": "problem_spec.md",
+      "skills": ["github-connector", "local-figma-connector"]
+    },
+    "agent2_design_architect": {
+      "included": true,
+      "model": "claude-opus-4-6",
+      "instruction_file": ".github/agents/agent2_design_architect.md",
+      "output": "design_spec.md",
+      "skills": ["local-figma-connector"]
+    },
+    "agent2a_design_critic": {
+      "included": true,
+      "model": "gpt-5.2",
+      "instruction_file": ".github/agents/agent2a_design_critic.md",
+      "output": "design_review.md",
+      "review_mode": "retroactive_with_codebase",
+      "skills": ["local-figma-connector"]
+    },
+    "agent3a_scaffolder": {
+      "included": true,
+      "model": "gpt-5.2",
+      "instruction_file": ".github/agents/agent3a_scaffolder.md",
+      "output": "scaffold_manifest.md",
+      "skills": []
+    },
+    "agent3b_builder": {
+      "included": true,
+      "model": "gpt-5.2",
+      "tier": "complex",
+      "instruction_file": ".github/agents/agent3b_builder.md",
+      "output": "implementation_manifest.md",
+      "skills": ["github-connector"],
+      "note": "Only agent that writes production code"
+    },
+    "agent3c_fixer": {
+      "included": "conditional",
+      "condition": "verification_report_severity_critical_or_high",
+      "model": "gpt-5.2",
+      "instruction_file": ".github/agents/agent3c_fixer.md",
+      "output": "fix_report.md",
+      "skills": []
+    },
+    "agent4_verifier": {
+      "included": true,
+      "model": "gpt-5.2",
+      "instruction_file": ".github/agents/agent4_verifier.md",
+      "output": "verification_report.md",
+      "skills": []
+    },
+    "agent5_critic": {
+      "included": true,
+      "model": "gpt-5.2",
+      "instruction_file": ".github/agents/agent5_critic.md",
+      "output": "risk_assessment.md",
+      "skills": []
+    },
+    "agent6_tester": {
+      "included": true,
+      "model": "gpt-5.2",
+      "instruction_file": ".github/agents/agent6_tester.md",
+      "output": "test_report.md",
+      "skills": []
+    }
+  },
+
+  "pipeline_presets": {
+    "new_feature": {
+      "description": "Full pipeline — all agents included",
+      "skip_agents": []
+    },
+    "bug_fix": {
+      "description": "Abbreviated pipeline — skip Design Critic (2a) and Scaffolder (3a)",
+      "skip_agents": ["agent2a_design_critic", "agent3a_scaffolder"]
+    },
+    "refactor": {
+      "description": "Skip JIRA analysis image review and Figma connector",
+      "skip_agents": [],
+      "skip_skills": ["local-figma-connector"]
+    },
+    "config": {
+      "description": "Configuration-only — skip design and implementation agents",
+      "skip_agents": ["agent2_design_architect", "agent2a_design_critic", "agent3a_scaffolder", "agent3b_builder"]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "atlassian-connector",
+  "version": "1.0.0",
+  "description": "Jira and Confluence CLI tool for the Agentic PDLC pipeline",
+  "main": "index.js",
+  "scripts": {
+    "test": "node index.js --command=test-connection"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.3",
+    "axios": "^1.4.0"
+  }
+}

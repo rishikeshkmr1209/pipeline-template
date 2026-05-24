@@ -1,0 +1,45 @@
+{
+  // GitHub Copilot — Agent Mode Settings
+  "github.copilot.chat.agent.enabled": true,
+  "github.copilot.chat.agent.runTasks": true,
+
+  // Copilot context: always include these files in every session
+  "github.copilot.chat.codeGeneration.instructions": [
+    {
+      "file": ".github/copilot-instructions.md"
+    }
+  ],
+
+  // Slash commands — point Copilot Chat at agent instruction files
+  "github.copilot.chat.slashCommands": {
+    "orchestrator-start": {
+      "description": "Run the full Agentic PDLC pipeline for a JIRA ticket",
+      "file": ".github/agents/orchestrator-start.md",
+      "mode": "agent"
+    },
+    "orchestrator-feedback": {
+      "description": "Review a completed pipeline run and surface improvements",
+      "file": ".github/agents/orchestrator-feedback.md",
+      "mode": "agent"
+    }
+  },
+
+  // File nesting — keep agent outputs tidy in the explorer
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "orchestration_tracker.md": "checkpoint.md, pipeline_selection.md, telemetry_report.md",
+    "implementation_manifest.md": "scaffold_manifest.md, design_spec.md",
+    "risk_assessment.md": "verification_report.md, test_report.md"
+  },
+
+  // Exclude generated agent output from search (optional — remove if you want to search outputs)
+  "search.exclude": {
+    ".github/agents/agents-workflow/inputs/**": true
+  },
+
+  // Editor settings for .md agent files
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.lineNumbers": "on"
+  }
+}

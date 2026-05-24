@@ -1,0 +1,42 @@
+{
+  "version": "1.0",
+  "description": "VS Code / Claude Code hook registrations for the Agentic PDLC pipeline.",
+  "hooks": [
+    {
+      "event": "SessionStart",
+      "script": ".github/hooks/observability-hook.py",
+      "description": "Start local otel-collector and prometheus processes"
+    },
+    {
+      "event": "Stop",
+      "script": ".github/hooks/observability-hook.py",
+      "description": "Stop otel-collector and prometheus gracefully"
+    },
+    {
+      "event": "AgentStart",
+      "script": ".github/hooks/otel-hook.py",
+      "description": "Begin OTel span — capture agent name, model, start time"
+    },
+    {
+      "event": "AgentStop",
+      "script": ".github/hooks/otel-hook.py",
+      "description": "End OTel span — capture token counts, duration, status"
+    },
+    {
+      "event": "PreCommit",
+      "script": ".github/hooks/guard-env-files.py",
+      "description": "Block commits containing .env files or raw secrets"
+    },
+    {
+      "event": "FileSave",
+      "script": ".github/hooks/eslint-on-save.py",
+      "description": "Run ESLint on .ts/.tsx/.js files on save",
+      "filter": "**/*.{ts,tsx,js}"
+    },
+    {
+      "event": "SessionStop",
+      "script": ".github/hooks/session-learnings-check.py",
+      "description": "Prompt to save session learnings before closing"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "github.copilot.chat.agent.enabled": true,
+    "github.copilot.chat.agent.runTasks": true,
+    "github.copilot.chat.codeGeneration.instructions": [
+      {
+        "file": ".github/copilot-instructions.md"
+      }
+    ],
+    "github.copilot.chat.slashCommands": {
+      "orchestrator-start": {
+        "description": "Run the full Agentic PDLC pipeline for a JIRA ticket",
+        "file": ".github/agents/orchestrator-start.md",
+        "mode": "agent"
+      },
+      "orchestrator-feedback": {
+        "description": "Review a completed pipeline run and surface improvements",
+        "file": ".github/agents/orchestrator-feedback.md",
+        "mode": "agent"
+      }
+    }
+  }
+}
